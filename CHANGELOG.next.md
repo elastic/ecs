@@ -14,6 +14,8 @@ Thanks, you're awesome :-) -->
 
 #### Bugfixes
 
+* Clarify that `x509.serial_number` must be uppercase base 16 without colons. #2722
+
 #### Added
 
 - Add `namespace` field to `service` schema. #2688
