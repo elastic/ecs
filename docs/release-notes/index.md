@@ -23,6 +23,21 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % ### Fixes [ecs-next-fixes]
 % *
 
+## 9.6.0 [ecs-9-6-0-release-notes]
+
+### Features and enhancements [ecs-9-6-0-features-enhancements]
+
+* Add `namespace` field to `service` schema. [#2688](https://github.com/elastic/ecs/pull/2688)
+* Add `conversation.id` field to `gen_ai` schema. [#2697](https://github.com/elastic/ecs/pull/2697)
+* Add `tool.source.name`, `tool.source.type`, `tool.source.address`, `usage.cache_read.input_tokens` and `usage.cache_write.input_tokens` fields to `gen_ai` schema from RFC 0060. [#2711](https://github.com/elastic/ecs/pull/2711)
+* Update OTel semantic conventions to 1.44.0, support the `definition/2` model format and load GenAI conventions from `semantic-conventions-genai`. [#2709](https://github.com/elastic/ecs/pull/2709)
+* Detect type conflicts when adding intermediate fields. [#2671](https://github.com/elastic/ecs/pull/2671)
+
+### Fixes [ecs-9-6-0-fixes]
+
+* Clarify that `x509.serial_number` must be uppercase base 16 without colons. [#2722](https://github.com/elastic/ecs/pull/2722)
+
+
 ## 9.5.0 [ecs-9-5-0-release-notes]
 
 ### Features and enhancements [ecs-9-5-0-features-enhancements]
