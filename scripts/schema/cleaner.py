@@ -188,7 +188,7 @@ def field_defaults(field: FieldDetails) -> None:
 
 def field_or_multi_field_datatype_defaults(field_details: Union[Field, MultiField]) -> None:
     """Apply type-specific defaults: keyword→ignore_above=1024, text→norms=false,
-    wildcard→strip index, index=false→doc_values=false+remove ignore_above."""
+    wildcard→strip index, index=false→remove ignore_above."""
     if field_details['type'] == 'keyword':
         field_details.setdefault('ignore_above', 1024)
     if field_details['type'] == 'text':
@@ -197,7 +197,6 @@ def field_or_multi_field_datatype_defaults(field_details: Union[Field, MultiFiel
     if field_details['type'] == 'wildcard':
         field_details.pop('index', None)
     if 'index' in field_details and not field_details['index']:
-        field_details.setdefault('doc_values', False)
         field_details.pop('ignore_above', None)
 
 
