@@ -236,10 +236,6 @@ class TestSchemaCleaner(unittest.TestCase):
         cleaner.field_defaults({'field_details': field_details})
         self.assertNotIn('doc_values', field_details)
 
-        field_details = {**field_min_details, **{'index': False}}
-        cleaner.field_defaults({'field_details': field_details})
-        self.assertEqual(field_details['doc_values'], False)
-
         field_details = {**field_min_details, **{'type': 'wildcard', 'index': True}}
         cleaner.field_defaults({'field_details': field_details})
         self.assertNotIn('index', field_details)
@@ -254,6 +250,18 @@ class TestSchemaCleaner(unittest.TestCase):
         }
         cleaner.field_defaults({'field_details': field_details})
         self.assertEqual(field_details['ignore_above'], 8000)
+
+    def test_index_false_preserves_explicit_or_omitted_doc_values(self):
+        for explicit_value in (None, False, True):
+            with self.subTest(explicit_value=explicit_value):
+                field_details = {'type': 'keyword', 'index': False}
+                if explicit_value is not None:
+                    field_details['doc_values'] = explicit_value
+                cleaner.field_or_multi_field_datatype_defaults(field_details)
+                if explicit_value is None:
+                    self.assertNotIn('doc_values', field_details)
+                else:
+                    self.assertIs(field_details['doc_values'], explicit_value)
 
     def test_field_defaults_index_false_doc_values_false(self):
         field_details = {

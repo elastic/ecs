@@ -26,6 +26,8 @@ Thanks, you're awesome :-) -->
 
 #### Bugfixes
 
+- Preserve the Elasticsearch default for unspecified `doc_values` on non-indexed fields. [#2492](https://github.com/elastic/ecs/issues/2492)
+
 #### Added
 
 #### Improvements
