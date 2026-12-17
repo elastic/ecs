@@ -14,6 +14,8 @@ Thanks, you're awesome :-) -->
 
 #### Bugfixes
 
+- Clarify that the `data_stream.namespace` limit is 100 bytes, not 100 characters. [#2384](https://github.com/elastic/ecs/issues/2384)
+
 #### Added
 
 #### Improvements
