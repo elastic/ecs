@@ -63,10 +63,21 @@ The `reusable` attribute is composed of a few sub-attributes:
   events or is it only expected in the nested locations?
 - expected (default []): list of places the field set's fields are expected.
   There are two valid notations to list expected locations.
+- order (optional, default 2): Controls the order in which field sets are reused.
+  Lower values are processed before higher values. Use this when a field set must
+  already contain another reused field set before it is reused elsewhere.
 - short_override (optional, default null): Sets the short description for the
   nested field, overriding the default top-level short description.
 - normalize: Normalization steps that should be applied at ingestion time. Supported values:
   - array: the content of the field should be an array (even when there's only one value).
+
+For example, `group` has `reusable.order: 1` and is reused in `user`. The `user`
+field set uses the default order of 2 and is then reused in `destination`, so
+`destination.user.group.id` is included. The same ordering works with custom
+field sets. If a custom field set reuses `host` and needs the field sets already
+nested in `host`, set `host`'s reuse order after those dependencies.
+See [field reuse in the schema pipeline](../scripts/docs/schema-pipeline.md) for
+more details on reuse and self-nesting.
 
 The "flat" (or dotted) notation to represent where the fields are nested:
 
