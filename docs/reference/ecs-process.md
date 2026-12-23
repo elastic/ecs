@@ -54,21 +54,8 @@ These fields can help you correlate metrics information with a process id/name f
 
 ## Field reuse [_field_reuse]
 
-The `process` fields are expected to be nested at:
 
-* `process.entry_leader`
-* `process.entry_leader.parent`
-* `process.entry_leader.parent.session_leader`
-* `process.group_leader`
-* `process.parent`
-* `process.parent.group_leader`
-* `process.previous`
-* `process.responsible`
-* `process.session_leader`
-* `process.session_leader.parent`
-* `process.session_leader.parent.session_leader`
-
-Note also that the `process` fields may be used directly at the root of the events.
+The `process` fields may be used directly at the root of the events.
 
 
 ### Field sets that can be nested under Process [ecs-process-nestings]

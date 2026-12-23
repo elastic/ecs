@@ -37,9 +37,6 @@ The `user` fields are expected to be nested at:
 * `process.user`
 * `server.user`
 * `source.user`
-* `user.changes`
-* `user.effective`
-* `user.target`
 
 Note also that the `user` fields may be used directly at the root of the events.
 

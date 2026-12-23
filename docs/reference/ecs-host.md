@@ -39,11 +39,8 @@ ECS host.* fields should be populated with details about the host on which the e
 
 ## Field reuse [_field_reuse]
 
-The `host` fields are expected to be nested at:
 
-* `host.target`
-
-Note also that the `host` fields may be used directly at the root of the events.
+The `host` fields may be used directly at the root of the events.
 
 
 ### Field sets that can be nested under Host [ecs-host-nestings]

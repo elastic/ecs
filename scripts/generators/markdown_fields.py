@@ -70,12 +70,13 @@ def generate(nested, docs_only_nested, ecs_generated_version, semconv_version, o
 
 
 def render_fieldset_reuse_text(fieldset):
-    """Return sorted list of full reuse paths for reusable fieldsets, or None if not reusable."""
+    """Return sorted foreign reuse paths, or None if the fieldset is not reusable."""
     if not fieldset.get('reusable'):
         return None
-    reusable_fields = fieldset['reusable']['expected']
-    sorted_fields = sorted(reusable_fields, key=lambda k: k['full'])
-    return map(lambda f: f['full'], sorted_fields)
+    return sorted(
+        reuse['full'] for reuse in fieldset['reusable']['expected']
+        if reuse['full'].split('.', 1)[0] != fieldset['name']
+    )
 
 
 def render_nestings_reuse_section(fieldset):

@@ -31,12 +31,8 @@ These fields help you find and correlate logs for a specific service and version
 
 ## Field reuse [_field_reuse]
 
-The `service` fields are expected to be nested at:
 
-* `service.origin`
-* `service.target`
-
-Note also that the `service` fields may be used directly at the root of the events.
+The `service` fields may be used directly at the root of the events.
 
 
 ### Field sets that can be nested under Service [ecs-service-nestings]
