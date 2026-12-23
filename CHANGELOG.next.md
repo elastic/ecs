@@ -32,4 +32,6 @@ Thanks, you're awesome :-) -->
 
 #### Improvements
 
+- Document `reusable.order` for chained field set reuse. [#1207](https://github.com/elastic/ecs/issues/1207)
+
 #### Deprecated
