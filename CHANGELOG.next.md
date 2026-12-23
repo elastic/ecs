@@ -14,6 +14,8 @@ Thanks, you're awesome :-) -->
 
 #### Bugfixes
 
+- `gen_ai.response.finish_reasons` is now a `keyword` array (`normalize: [array]`) instead of a `nested` field, matching its description, example, and the OpenTelemetry definition. [#2553](https://github.com/elastic/ecs/issues/2553)
+
 #### Added
 
 #### Improvements

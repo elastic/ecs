@@ -168,9 +168,11 @@
       otel:
         - relation: match
     - name: response.finish_reasons
-      type: nested
+      type: keyword
       description: Array of reasons the model stopped generating tokens, corresponding to each generation received.
       example: '["stop", "length"]'
+      normalize:
+        - array
       level: extended
       beta: This field is beta and subject to change.
       otel:
