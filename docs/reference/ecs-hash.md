@@ -11,6 +11,8 @@ applies_to:
 
 The hash fields represent different bitwise hash algorithms and their values.
 
+Lowercase hexadecimal values are recommended for CD hashes, MD5, SHA1, SHA256, SHA384, and SHA512. Preserve the case of ssdeep hashes and the standard uppercase encoding of TLSH hashes.
+
 Field names for common hashes (e.g. MD5, SHA1) are predefined. Add fields for other hashes by lowercasing the hash algorithm name and using underscore separators as appropriate (snake case, e.g. sha3_512).
 
 Note that this fieldset is used for common hashes that may be computed over a range of generic bytes. Entity-specific hashes such as ja3 or imphash are placed in the fieldsets to which they relate (tls and pe, respectively).
