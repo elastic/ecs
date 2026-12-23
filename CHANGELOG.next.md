@@ -26,6 +26,7 @@ Thanks, you're awesome :-) -->
 
 #### Bugfixes
 
+- List self-nested field sets only once in generated field reference documentation. [#1474](https://github.com/elastic/ecs/issues/1474)
 - Preserve the Elasticsearch default for unspecified `doc_values` on non-indexed fields. [#2492](https://github.com/elastic/ecs/issues/2492)
 
 #### Added

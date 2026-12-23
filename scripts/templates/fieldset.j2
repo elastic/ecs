@@ -93,19 +93,21 @@ applies_to:
 
 ## Field reuse [_field_reuse]
 
+{% if sorted_reuse_fields -%}
 The `{{ fieldset['name'] }}` fields are expected to be nested at:
 
 {% for entry in sorted_reuse_fields %}
 * `{{ entry }}`
 {% endfor %}
+{% endif %}
 
 {% if 'top_level' in fieldset['reusable'] and fieldset['reusable']['top_level'] -%}
 
-Note also that the `{{ fieldset['name'] }}` fields may be used directly at the root of the events.
+{% if sorted_reuse_fields %}Note also that the{% else %}The{% endif %} `{{ fieldset['name'] }}` fields may be used directly at the root of the events.
 
 {% else -%}
 
-Note also that the `{{ fieldset['name'] }}` fields are not expected to be used directly at the root of the events.
+{% if sorted_reuse_fields %}Note also that the{% else %}The{% endif %} `{{ fieldset['name'] }}` fields are not expected to be used directly at the root of the events.
 
 {%- endif %}
 {% endif %}

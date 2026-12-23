@@ -210,6 +210,29 @@ class TestGeneratorsMarkdownFields(unittest.TestCase):
 
         self.assertEqual(expected_sorted_reuse_fields, tuple(foo_reuse_fields))
 
+    def test_rendering_fieldset_reuse_excludes_self_nestings(self):
+        fieldset = self.foo_fieldset
+        fieldset['reusable']['expected'].extend([
+            {'as': 'parent', 'at': 'foo', 'full': 'foo.parent'},
+            {'as': 'child', 'at': 'foo.parent', 'full': 'foo.parent.child'},
+            {'as': 'foo', 'at': 'foobar', 'full': 'foobar.foo'},
+        ])
+        self.assertEqual(
+            ['client.foo', 'destination.foo', 'foobar.foo', 'server.foo', 'source.foo'],
+            list(markdown_fields.render_fieldset_reuse_text(fieldset)))
+
+    def test_self_only_reuse_keeps_nesting_table_and_root_note(self):
+        fieldset = self.foo_fieldset
+        fieldset['reusable']['expected'] = [{'as': 'parent', 'at': 'foo', 'full': 'foo.parent'}]
+        fieldset['reusable']['top_level'] = True
+        fieldset['nestings'] = ['foo.parent']
+        fieldset['reused_here'].append({'full': 'foo.parent', 'schema_name': 'foo', 'short': 'Parent foo'})
+        rendered = markdown_fields.page_fieldset(fieldset, {}, 'test')
+        self.assertNotIn('fields are expected to be nested at:', rendered)
+        self.assertNotIn('* `foo.parent`', rendered)
+        self.assertIn('| `foo.parent.*` |', rendered)
+        self.assertIn('fields may be used directly at the root of the events.', rendered)
+
     def test_rendering_fieldset_nesting(self):
         foo_nesting_fields = markdown_fields.render_nestings_reuse_section(self.foo_fieldset)
         self.assertIsInstance(foo_nesting_fields, list)

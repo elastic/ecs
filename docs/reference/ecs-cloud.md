@@ -29,12 +29,8 @@ Fields related to the cloud or infrastructure the events are coming from.
 
 ## Field reuse [_field_reuse]
 
-The `cloud` fields are expected to be nested at:
 
-* `cloud.origin`
-* `cloud.target`
-
-Note also that the `cloud` fields may be used directly at the root of the events.
+The `cloud` fields may be used directly at the root of the events.
 
 
 ### Field sets that can be nested under Cloud [ecs-cloud-nestings]
