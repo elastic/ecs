@@ -18,6 +18,8 @@ Thanks, you're awesome :-) -->
 
 #### Improvements
 
+- Clarify the recommended letter case for hash values in `hash` and `related.hash`. [#2586](https://github.com/elastic/ecs/issues/2586)
+
 #### Deprecated
 
 ### Tooling and Artifact Changes
