@@ -14,6 +14,8 @@ Thanks, you're awesome :-) -->
 
 #### Bugfixes
 
+- Change `gen_ai.request.encoding_formats`, `gen_ai.request.stop_sequences`, and `gen_ai.response.finish_reasons` from `nested` to `keyword` arrays, matching the OpenTelemetry `string[]` attributes. [#2553](https://github.com/elastic/ecs/issues/2553)
+
 #### Added
 
 #### Improvements
