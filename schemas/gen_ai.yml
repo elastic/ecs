@@ -88,9 +88,11 @@
       otel:
         - relation: match
     - name: request.encoding_formats
-      type: nested
+      type: keyword
       description: The encoding formats requested in an embeddings operation, if specified.
       example: '["float", "binary"]'
+      normalize:
+        - array
       level: extended
       beta: This field is beta and subject to change.
       otel:
@@ -136,9 +138,11 @@
       otel:
         - relation: match
     - name: request.stop_sequences
-      type: nested
+      type: keyword
       description: List of sequences that the model will use to stop generating further tokens.
       example: '["forest", "lived"]'
+      normalize:
+        - array
       level: extended
       beta: This field is beta and subject to change.
       otel:
@@ -168,9 +172,11 @@
       otel:
         - relation: match
     - name: response.finish_reasons
-      type: nested
+      type: keyword
       description: Array of reasons the model stopped generating tokens, corresponding to each generation received.
       example: '["stop", "length"]'
+      normalize:
+        - array
       level: extended
       beta: This field is beta and subject to change.
       otel:
